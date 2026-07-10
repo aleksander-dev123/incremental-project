@@ -1,0 +1,191 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    background-color: rgb(199, 194, 194);
+    font-family: "Jersey 10", sans-serif;
+    font-size: 24px;
+    user-select: none;
+}
+
+.mainContainer{
+    display: grid;
+    grid-template: repeat(10, auto) / repeat(5, 1fr);
+    max-width: clamp(800px, 50%, 1000px);
+    height: auto;
+    border: 2px solid black;
+    margin: 0 auto;
+    background-color: rgb(222, 217, 217);
+}
+
+/*Seccion de currency*/
+.currency{
+    grid-area: 2 / 1 / 3 / auto-fit;
+    padding: 0.5em 1em;
+    border: 1px solid black;
+    margin: 0.5em;
+}
+.iconImg{
+    height: auto;
+    width: 20px;
+}
+
+/*Seccion de pestañas (tabs)*/
+.enhancers{
+    grid-area: 3 / 1 / 8 / 3;
+    border: 1px solid black;
+    margin: 0.5em;
+}
+
+.tabEnhancers{
+    border-bottom: 1px solid black;
+    overflow: hidden;
+    display: flex;
+}
+.tabEnhancers .tablink{
+    cursor: pointer;
+    padding: 0.3em 1em;
+    margin: auto;
+    transition: 0.3s;
+}
+.tablink:hover{
+    background-color: #ccc;
+}
+.tabEnhancers .tablink.active{
+    background-color: rgb(182, 177, 177);
+}
+
+.tabEnhancersContent{
+    display: none;
+}
+
+/*Seccion de herramientas*/
+.tools{
+    grid-template: auto / repeat(2, 1fr);
+}
+
+.toolUpgrade{
+    padding: 1em 0.5em;
+    margin: 0.5em 0.5em;
+    font-family: "Jersey 10", sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all .1s ease-in-out;
+}
+
+.toolUpgrade.blocked{
+    background-color: grey;
+    cursor:auto;
+    transition: all .1s ease-in-out;
+}
+
+/*Seccion de hornos*/
+.furnaces{
+    grid-template: repeat(3,auto) / 1fr;
+}
+
+.actFurnace{
+    padding: 0.5em;
+}
+.bItem,
+.sItem{
+    display: flex;
+    justify-content: space-between;
+}
+.btnItem{
+    display: flex;
+    justify-content: space-between;
+}
+.btnItem button{
+    font-family: "Jersey 10", sans-serif;
+    font-size: 1rem;
+}
+.actFurnace progress{
+    width: 100%;
+    accent-color: grey;
+    
+}
+
+/*Seccion de mejoras*/
+.upgrades{
+    grid-template: repeat(5, auto) / repeat(3, 1fr);
+    gap: 0.1em;
+}
+
+.upgradeBtn{
+    padding: 0.3em;
+    border: 1px solid black;
+
+    display: flex;
+    flex-flow: column wrap;
+    justify-content: space-between;
+
+    transition: all .1s ease-in-out;
+    cursor: pointer;
+}
+.upgradeBtn:hover{
+    background-color: rgb(199, 199, 199);
+}
+.buyBtn:hover{
+    background-color: rgb(174, 173, 173);
+}
+.upgradeBtn.blocked, .buyBtn.blocked{
+    background-color: rgb(127, 110, 110);
+    cursor:auto;
+    transition: all .1s ease-in-out;
+}
+.upgradeBtn h5, .upgradeBtn h6, .upgradeBtn p{
+    margin: 0;
+}
+.upgradeBtn h5{
+    font-weight: 400;
+    border-bottom: 2px solid black;
+}
+.upgradeBtn h6{
+    font-weight: 100;
+    text-align: center;
+    border: 1px solid black;
+    padding: 0 5px;
+}
+.upgradeBtn p{
+    padding: 0.5em 0;
+    font-size: 16px;
+}
+
+/*Seccion de generadores*/
+.generators{
+    grid-area: 3 / 4 / 11 / 6;
+    display: grid;
+    grid-template: repeat(5, 70px) / 50px repeat(1, auto);
+    margin: 10px 15px;
+}
+
+.autoDisplay{
+    grid-area: auto / 1 / auto / 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.generator{
+    grid-area: auto / 2 / auto / 3;
+    cursor: pointer;
+    padding: 1em;
+    border: 1px solid black;
+    transition: all .1s ease-in-out;
+}
+
+.generator:hover{
+    background-color: rgb(182, 177, 177);
+    transform: scale(1.01, 1.01);
+    box-shadow: 1px 2px 8px black;
+}
+
+.generator:active{
+    background-color: rgb(182, 177, 177);
+    box-shadow: -2px -4px 10px black inset;
+    transform: scale(0.99, 0.99);
+}
+
